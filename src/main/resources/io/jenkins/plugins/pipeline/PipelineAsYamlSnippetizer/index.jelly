@@ -44,7 +44,7 @@
                         <textarea id="pipelinePayTextArea" rows="10" width="100%" placeholder="Paste Pipeline As YAML here"/>
                     </div>
                     <div style="margin-top: 5px;margin-bottom: 5px;display: grid">
-                        <input type="button" id="convertToDecButton" value="Convert To Pipeline Declarative Script" class="submit-button primary" onclick="convertToDecButtonAction()"  />
+                        <button type="button" id="convertToDecButton" class="jenkins-button jenkins-button--primary">Convert To Pipeline Declarative Script</button>
                     </div>
                 </f:section>
                 <f:section title="">
@@ -55,7 +55,7 @@
                         <textarea id="pipelineDecTextArea" rows="10" width="100%" placeholder="Paste Pipeline Declarative Script here"/>
                     </div>
                     <div style="margin-top: 5px;margin-bottom: 5px;display: grid">
-                        <input type="button" id="parseAndValidatePay" value="Validate Pipeline" class="submit-button primary" onclick="parseAndValidatePayAction()"  />
+                        <button type="button" id="parseAndValidatePay" class="jenkins-button jenkins-button--primary">Validate Pipeline</button>
                     </div>
                     <div style="margin-top: 5px; margin-bottom: 5px;">
                         <span id="validateResponse"></span>
@@ -64,20 +64,7 @@
             </f:section>
         </l:main-panel>
     </l:layout>
-    <script>
-        var pipelineAsYamlSnippetizer = <st:bind value="${it}" />
-        function convertToDecButtonAction() {
-            var pipelineText = document.getElementById('pipelinePayTextArea').value;
-            pipelineAsYamlSnippetizer.convertToDec(pipelineText, function(t) {
-                document.getElementById('pipelineDecTextArea').value = t.responseObject();
-            });
-        }
-        function parseAndValidatePayAction() {
-            var pipelineText = document.getElementById('pipelinePayTextArea').value;
-            pipelineAsYamlSnippetizer.parseAndValidatePay(pipelineText, function(t) {
-                document.getElementById('validateResponse').innerText = t.responseObject();
-            });
-        }
-    </script>
+    <st:bind var="pipelineAsYamlSnippetizer" value="${it}" />
+    <st:adjunct includes="io.jenkins.plugins.pipeline.PipelineAsYamlSnippetizer.index-resources" />
 </j:jelly>
 
